@@ -119,7 +119,7 @@
     --shadow-lg:0 24px 60px rgba(11,42,107,.18);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
   body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
   h1,h2,h3,.logo-text{font-family:'Montserrat',sans-serif}
   a{color:inherit;text-decoration:none}
@@ -235,7 +235,7 @@
   .ci:first-of-type{border-top:none}
   .ci .ic{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--bg-soft);display:grid;place-items:center;font-size:1.2rem}
   .ci b{display:block;color:var(--navy);font-size:1.02rem}
-  .ci span,.ci a{color:var(--muted);font-size:.96rem}
+  .ci span,.ci a{color:var(--muted);font-size:.96rem;overflow-wrap:anywhere;word-break:break-word}
   .ci a:hover{color:var(--blue)}
   .contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
   .map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:420px;border:1px solid var(--line)}
@@ -246,7 +246,7 @@
   footer{background:#071634;color:#aebcd8;padding:50px 0 28px}
   .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
   .foot-top h4{color:#fff;font-family:'Montserrat';margin-bottom:14px;font-size:1rem}
-  .foot-top a{color:#aebcd8;display:block;padding:4px 0;font-size:.94rem}
+  .foot-top a{color:#aebcd8;display:block;padding:4px 0;font-size:.94rem;overflow-wrap:anywhere}
   .foot-top a:hover{color:var(--gold)}
   .foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
   .foot-logo .logo-text{font-size:1.25rem}
@@ -262,6 +262,18 @@
   .wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);animation:pulse 2.4s infinite}
   .wa-float svg{width:32px;height:32px;fill:#fff}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  @media(max-width:560px){
+    .nav{height:62px;gap:8px}
+    .burger{display:none}
+    .logo{gap:9px}
+    .logo-text{font-size:1.1rem}
+    .logo-badge{width:36px;height:36px;font-size:1.1rem}
+    .tel-num{display:none}
+    .nav-tel{padding:0;width:42px;height:42px;border-radius:50%;justify-content:center;font-size:1.1rem}
+    .wrap{padding:0 16px}
+    section{padding:58px 0}
+    .hero-trust{gap:12px 22px}
+  }
 </style>
 </head>
 <body>
@@ -279,7 +291,7 @@
       <a href="#porque">Por qué nosotros</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a href="tel:+34624473313" class="nav-tel">📞 624 47 33 13</a>
+    <a href="tel:+34624473313" class="nav-tel">📞 <span class="tel-num">624 47 33 13</span></a>
     <button class="burger" aria-label="Menú" onclick="document.querySelector('.nav-links').style.display = (getComputedStyle(document.querySelector('.nav-links')).display==='none'?'flex':'none')">☰</button>
   </div>
 </header>
