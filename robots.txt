@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hantiart.github.io/construyeflash-elche/sitemap.xml
+Sitemap: https://construyeflash-elche.pages.dev/sitemap.xml
