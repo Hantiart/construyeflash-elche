@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://construyeflash-elche.pages.dev/sitemap.xml
