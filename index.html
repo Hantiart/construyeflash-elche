@@ -170,7 +170,7 @@
   .hero-trust div{display:flex;align-items:center;gap:9px;font-size:.92rem;color:#c3cfe8;font-weight:500}
   .hero-trust .tick{color:var(--gold);font-weight:900}
   .hero-media{position:relative}
-  .hero-media img{width:100%;border-radius:20px;box-shadow:var(--shadow-lg);border:4px solid rgba(255,255,255,.1)}
+  .hero-media img{width:100%;height:auto;aspect-ratio:16 / 11;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-lg);border:4px solid rgba(255,255,255,.1)}
   .brand-card{background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);padding:46px 38px 70px;text-align:center}
   .brand-card img{width:min(360px,82%);border:none;border-radius:0;box-shadow:none;margin:0 auto 22px}
   .brand-tagline{font-family:'Montserrat';font-weight:800;color:var(--navy);font-size:1.22rem;line-height:1.3}
@@ -205,7 +205,6 @@
   .svc h3{font-size:1.18rem;color:var(--navy);margin-bottom:8px;font-weight:800}
   .svc p{color:var(--muted);font-size:.95rem}
   @media(max-width:860px){.svc-grid{grid-template-columns:1fr 1fr;gap:14px}}
-  @media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
 
   /* works */
   .works-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -280,6 +279,8 @@
   .wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);animation:pulse 2.4s infinite}
   .wa-float svg{width:32px;height:32px;fill:#fff}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  /* barra de acción fija en móvil */
+  .mobile-bar{display:none}
   @media(max-width:560px){
     .nav{height:62px;gap:8px}
     .burger{display:none}
@@ -289,9 +290,31 @@
     .tel-num{display:none}
     .nav-tel{padding:0;width:42px;height:42px;border-radius:50%;justify-content:center;font-size:1.1rem}
     .wrap{padding:0 16px}
-    section{padding:58px 0}
-    .hero-trust{gap:12px 22px}
+    section{padding:52px 0}
+    .hero .wrap{padding-top:30px;padding-bottom:36px;gap:26px}
+    .hero h1{font-size:2rem}
+    .hero p.lead{font-size:1.05rem;margin-bottom:24px}
+    .hero-cta{gap:10px;margin-bottom:26px}
+    .hero-cta .btn{flex:1;justify-content:center}
+    .hero-trust{gap:10px 20px}
+    .sec-head{margin-bottom:34px}
+    /* servicios: 2 columnas compactas */
+    .svc-grid{grid-template-columns:1fr 1fr;gap:11px}
+    .svc{padding:16px 14px;border-radius:13px}
+    .svc .ic{width:40px;height:40px;font-size:1.2rem;margin-bottom:10px;border-radius:10px}
+    .svc h3{font-size:.98rem;margin-bottom:6px}
+    .svc p{font-size:.84rem;line-height:1.45}
+    /* dejar aire para la barra fija */
+    body{padding-bottom:70px}
+    .wa-float{display:none}
+    .mobile-bar{display:flex}
   }
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,42,107,.1)}
+  .mobile-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:13px;font-weight:800;font-size:1rem}
+  .mobile-bar .mb-call{background:var(--navy);color:#fff}
+  .mobile-bar .mb-wa{background:#25d366;color:#fff}
+  .mobile-bar svg{width:20px;height:20px}
 </style>
 
 <!-- Hotjar Tracking Code for Construye Flash elche -->
@@ -523,7 +546,19 @@
   </div>
 </footer>
 
-<!-- WhatsApp flotante -->
+<!-- Barra de acción fija (solo móvil) -->
+<div class="mobile-bar">
+  <a class="mb-call" href="tel:+34624473313">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.18z"/></svg>
+    Llamar
+  </a>
+  <a class="mb-wa" href="https://wa.me/34624473313?text=Hola%2C%20quiero%20un%20presupuesto%20para%20una%20reforma" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.517 5.24l-.999 3.648 3.971-.187z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<!-- WhatsApp flotante (escritorio) -->
 <a class="wa-float" href="https://wa.me/34624473313?text=Hola%2C%20quiero%20un%20presupuesto%20para%20una%20reforma" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.517 5.24l-.999 3.648 3.971-.187zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
 </a>
